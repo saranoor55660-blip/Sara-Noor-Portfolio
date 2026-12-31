@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sara Noor | Personal Web Development Portfolio</title>
+  <style>
+    :root {
+      --pink: #e86b9b;
+      --dark-pink: #c94f80;
+      --pale-pink: #fff1f6;
+      --text: #382b34;
+      --muted: #746873;
+      --border: #f0d8e3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; color: var(--text); line-height: 1.6; }
+    a { color: inherit; }
+    .container { width: min(1080px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--border); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { color: var(--dark-pink); font-size: 1.35rem; font-weight: bold; text-decoration: none; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { text-decoration: none; font-weight: bold; }
+    .nav-links a:hover { color: var(--dark-pink); }
+    .menu { display: none; border: 1px solid var(--border); background: var(--pale-pink); padding: 8px 12px; border-radius: 8px; }
+    .hero { background: linear-gradient(135deg, #fff8fb, var(--pale-pink)); padding: 78px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 35px; align-items: center; }
+    .eyebrow { color: var(--dark-pink); font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; font-size: .8rem; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); line-height: 1.12; margin: 12px 0; }
+    h1 span { color: var(--dark-pink); }
+    .hero p { color: var(--muted); max-width: 620px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .btn { display: inline-block; border: 0; border-radius: 9px; padding: 12px 20px; background: var(--pink); color: white; text-decoration: none; font-weight: bold; cursor: pointer; }
+    .btn.light { background: white; color: var(--dark-pink); border: 1px solid var(--pink); }
+    .profile-card, .panel, .project-card, .contact-card, .skill-card { background: white; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 10px 28px #c94f8012; }
+    .profile-card { padding: 28px; text-align: center; }
+    .initials { width: 135px; height: 135px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(140deg, #f5a9c5, #d95d8e); color: white; font-size: 3rem; font-weight: bold; border: 8px solid var(--pale-pink); }
+    section { padding: 70px 0; scroll-margin-top: 75px; }
+    .section-title { text-align: center; margin-bottom: 34px; }
+    .section-title h2 { font-size: 2.2rem; }
+    .section-title p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel { padding: 25px; }
+    .panel h3 { color: var(--dark-pink); margin-bottom: 8px; }
+    .panel p { color: var(--muted); }
+    .goals { padding-left: 20px; margin-top: 10px; }
+    .skills-section, .contact-section { background: #fff8fb; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill-card { text-align: center; padding: 20px; font-weight: bold; }
+    .skill-card span { display: block; color: var(--dark-pink); font-size: 1.5rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { padding: 23px; }
+    .project-no { color: var(--dark-pink); font-size: .78rem; font-weight: bold; letter-spacing: 1px; }
+    .project-card h3 { margin: 7px 0; }
+    .project-card p { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .tags span { color: var(--dark-pink); background: var(--pale-pink); padding: 4px 10px; border-radius: 20px; font-size: .78rem; }
+    .contact-card { max-width: 680px; margin: auto; padding: 27px; }
+    .contact-card > p { color: var(--muted); margin-bottom: 12px; }
+    label { display: block; font-weight: bold; margin: 12px 0 5px; }
+    input, textarea { width: 100%; padding: 12px; border: 1px solid #e7c8d6; border-radius: 8px; font: inherit; }
+    textarea { min-height: 115px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid #f4b8cf; border-color: var(--pink); }
+    .status { color: var(--dark-pink); font-weight: bold; margin-top: 10px; min-height: 24px; }
+    .professional-link { text-align: center; margin-top: 22px; }
+    .professional-link a { color: var(--dark-pink); font-weight: bold; }
+    footer { text-align: center; color: var(--muted); border-top: 1px solid var(--border); padding: 22px; }
+    @media (max-width: 740px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 320px; margin: auto; }
+      .menu { display: block; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: white; padding: 16px 5%; border-bottom: 1px solid var(--border); flex-direction: column; }
+      .nav-links.show { display: flex; }
+    }
+    @media (max-width: 520px) {
+      .project-grid, .skill-grid { grid-template-columns: 1fr; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="container" aria-label="Main navigation">
+    <a class="logo" href="#home">Sara Noor.</a>
+    <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#about">About Me</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Personal Web Development Portfolio</div>
+        <h1>Hello, I'm <span>Sara Noor</span></h1>
+        <p>BS Information Technology student learning web development and improving my programming and computer skills.</p>
+        <div class="actions">
+          <a class="btn" href="#projects">View My Projects</a>
+          <a class="btn light" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="initials">SN</div>
+        <h2>Sara Noor</h2>
+        <p>BS Information Technology Student</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-title"><h2>About Me</h2><p>My introduction, skills, and goals</p></div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>Short Biography</h3>
+          <p>My name is Sara Noor. I am a student of BS Information Technology. I am interested in learning new things and improving my computer skills. I want to become a successful IT professional.</p>
+        </div>
+        <div class="panel">
+          <h3>My Professional / Learning Goals</h3>
+          <p>My goal is to improve my programming skills and learn web development. I want to become a professional web developer in the future.</p>
+          <ul class="goals"><li>Practise web development.</li><li>Improve programming skills.</li><li>Create useful and responsive websites.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-section" id="skills">
+    <div class="container">
+      <div class="section-title"><h2>Skills I Have Learned</h2><p>Course skills and technologies</p></div>
+      <div class="skill-grid">
+        <div class="skill-card"><span>⌘</span>HTML</div>
+        <div class="skill-card"><span>✿</span>CSS</div>
+        <div class="skill-card"><span>✦</span>JavaScript</div>
+        <div class="skill-card"><span>▣</span>Responsive Design</div>
+        <div class="skill-card"><span>⌁</span>Git</div>
+        <div class="skill-card"><span>◉</span>GitHub</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-title"><h2>My Projects</h2><p>Four assignments completed during this course</p></div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-no">ASSIGNMENT 01</div><h3>Personal Profile Web Page</h3>
+          <p>A personal profile webpage introducing Sara as a BS Information Technology student. It includes an About Me section, skills and interests, learning goals, and a footer.</p>
+          <div class="tags"><span>HTML</span></div>
+        </article>
+        <article class="project-card">
+          <div class="project-no">ASSIGNMENT 02</div><h3>Blog / Article: Importance of Computer in Daily Life</h3>
+          <p>An article explaining the importance of computers in daily life, their uses in education, offices and communication, and their advantages. It also includes an image and an external learning link.</p>
+          <div class="tags"><span>HTML</span><span>Headings</span><span>Lists</span><span>Image</span><span>Links</span></div>
+        </article>
+        <article class="project-card">
+          <div class="project-no">ASSIGNMENT 03</div><h3>Responsive Product Landing Page: Nova X Smartphone</h3>
+          <p>A product landing page introducing the Nova X smartphone. It includes a hero section, product features, and a call-to-action. The layout adapts to smaller screens.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>Flexbox</span><span>CSS Grid</span><span>Media Queries</span><span>CSS Variables</span></div>
+        </article>
+        <article class="project-card">
+          <div class="project-no">ASSIGNMENT 04</div><h3>Interactive To-Do List</h3>
+          <p>A task manager where users can add tasks, mark tasks as completed, and delete tasks. It prevents empty tasks and supports adding a task with the Enter key.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>DOM</span><span>Event Listeners</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-title"><h2>Contact</h2><p>Contact information and a basic contact form</p></div>
+      <div class="contact-card">
+        <p>Fill in all fields and press Send Message.</p>
+        <form id="contactForm">
+          <label for="visitorName">Name</label>
+          <input id="visitorName" name="name" type="text" placeholder="Enter your name" required>
+          <label for="visitorEmail">Email</label>
+          <input id="visitorEmail" name="email" type="email" placeholder="Enter your email" required>
+          <label for="visitorMessage">Message</label>
+          <textarea id="visitorMessage" name="message" placeholder="Write your message" required></textarea>
+          <div class="actions"><button class="btn" type="submit">Send Message</button></div>
+          <p class="status" id="formStatus" aria-live="polite"></p>
+        </form>
+        <div class="professional-link">
+          <p>GitHub Profile: <a href="https://github.com/" target="_blank" rel="noopener">Visit GitHub</a></p>
+          <small>Replace this general GitHub link with your own profile URL before submitting.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Sara Noor. All Rights Reserved.</footer>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navLinks = document.getElementById("navLinks");
+
+  menuButton.addEventListener("click", function () {
+    const opened = navLinks.classList.toggle("show");
+    menuButton.setAttribute("aria-expanded", opened);
+  });
+
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("show");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const name = document.getElementById("visitorName").value.trim();
+    const email = document.getElementById("visitorEmail").value.trim();
+    const message = document.getElementById("visitorMessage").value.trim();
+    const status = document.getElementById("formStatus");
+
+    if (!name || !email || !message) {
+      status.textContent = "Please fill in all fields.";
+      return;
+    }
+    status.textContent = "Thank you! Your form has been submitted successfully.";
+    this.reset();
+  });
+</script>
+</body>
+</html>
